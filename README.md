@@ -1,5 +1,7 @@
 # FinTech RAG Demo
 
+[![tests](https://github.com/MadameSir3n/fintech-rag-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/MadameSir3n/fintech-rag-demo/actions/workflows/tests.yml)
+
 A RAG pipeline that extracts structured financial data from invoice text using an LLM, scores confidence per field, and stores validated records via a REST API.
 
 ---
@@ -10,7 +12,7 @@ Finance teams process thousands of invoices manually — copying vendor names, a
 
 ## Solution
 
-This pipeline accepts raw invoice text, sends it through an LLM extraction prompt via LangChain, scores the confidence of each extracted field, validates the result, and persists structured records to a database through a REST API.
+This pipeline accepts raw invoice text, sends it through an LLM extraction prompt with the OpenAI Python SDK, scores the confidence of each extracted field, validates the result, and persists structured records to a database through a REST API.
 
 ## Key Features
 
@@ -25,7 +27,7 @@ This pipeline accepts raw invoice text, sends it through an LLM extraction promp
 
 - **Python** — backend logic
 - **FastAPI** — REST API layer
-- **LangChain + OpenAI** — LLM extraction pipeline
+- **OpenAI Python SDK** — LLM extraction pipeline
 - **PostgreSQL** — structured record storage
 - **React** — demo frontend
 - **Docker / Docker Compose** — deployment
@@ -34,7 +36,7 @@ This pipeline accepts raw invoice text, sends it through an LLM extraction promp
 
 ```
 1. POST /validate  →  { "text": "Invoice from Acme Corp, $2,400.00, due 2024-03-15" }
-2. LangChain sends text to OpenAI with structured extraction prompt
+2. The backend sends the text to OpenAI with a structured extraction prompt
 3. LLM returns:  { "vendor": "Acme Corp", "amount": 2400.00, "due_date": "2024-03-15" }
 4. Confidence scored per field:  vendor=0.97, amount=0.99, due_date=0.91
 5. Passes threshold → record written to PostgreSQL
@@ -68,20 +70,18 @@ docker-compose up
 
 - Full LLM extraction requires an OpenAI API key set in `.env`
 - Production deployment uses PostgreSQL; local tests use SQLite
-- Some components are still being refined
-- This is an active development system
 
 ## Sample Test Output
 
 ```
+tests/test_api.py::test_root PASSED
 tests/test_api.py::test_validate_invoice PASSED
-tests/test_api.py::test_list_invoices PASSED
-tests/test_api.py::test_get_invoice PASSED
-tests/test_api.py::test_invalid_invoice_rejected PASSED
-tests/test_api.py::test_health_check PASSED
-tests/test_api.py::test_confidence_scoring PASSED
+tests/test_api.py::test_list_invoices_empty PASSED
+tests/test_extraction.py::test_extract_invoice_fields PASSED
+tests/test_extraction.py::test_validate_extracted_fields_valid PASSED
+tests/test_extraction.py::test_validate_extracted_fields_invalid PASSED
 
-6 passed in 1.24s
+6 passed
 ```
 
 ## Why This Matters
