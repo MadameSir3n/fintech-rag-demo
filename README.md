@@ -60,9 +60,10 @@ Run tests:
 python -m pytest tests/ -v
 ```
 
-Or with Docker (includes PostgreSQL + frontend):
+Or with Docker (includes PostgreSQL + frontend). Copy `.env.example` to `.env` and set your own `POSTGRES_PASSWORD` first; no credentials are stored in the repo, and the database port is bound to localhost only:
 
 ```bash
+cp .env.example .env
 docker-compose up
 ```
 
