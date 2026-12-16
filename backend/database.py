@@ -4,7 +4,9 @@ from sqlalchemy.orm import sessionmaker
 from datetime import datetime
 import os
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://rag_user:rag_password@localhost:5432/fintech_rag")
+# Set DATABASE_URL in the environment (Docker Compose builds it from POSTGRES_PASSWORD in .env).
+# Without it, the app falls back to a local SQLite file so no credentials live in code.
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./fintech_rag.db")
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
